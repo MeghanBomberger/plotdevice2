@@ -115,7 +115,7 @@ export default function Dashboard() {
 
   return (
     <div className="dash">
-      <div className="dash-tools">
+      {/* <div className="dash-tools">
         <button className="dash-customize" onClick={() => setCustomizing(c => !c)}>
           {customizing ? "Done" : "Customize"}
         </button>
@@ -135,9 +135,9 @@ export default function Dashboard() {
             </label>
           </div>
         )}
-      </div>
+      </div> */}
 
-      {prefs.continue && lastTouched && (
+      {/* {prefs.continue && lastTouched && (
         <section className="dash-section">
           <h2 className="dash-heading">Pick up where you left off</h2>
           <div className="dash-continue-card">
@@ -150,9 +150,9 @@ export default function Dashboard() {
             </span>
           </div>
         </section>
-      )}
+      )} */}
 
-      <section className="dash-section">
+      {/* <section className="dash-section">
         <div className="dash-heading-row">
           <h2 className="dash-heading">Library</h2>
           <button className="dash-new" title="Coming soon" disabled>
@@ -173,9 +173,9 @@ export default function Dashboard() {
             ))}
           </div>
         )}
-      </section>
+      </section> */}
 
-      {prefs.stats && (
+      {/* {prefs.stats && (
         <section className="dash-section">
           <h2 className="dash-heading">Stats</h2>
           <div className="dash-stats">
@@ -201,7 +201,7 @@ export default function Dashboard() {
             )}
           </div>
         </section>
-      )}
+      )} */}
     </div>
   )
 }
