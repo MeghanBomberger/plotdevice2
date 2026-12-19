@@ -79,14 +79,7 @@
 ## APP FEATURE TODOS
 
 - [x] build settings menu
-- [ ] Dashboard page
-  - [ ] add dashboard entry points for creating or opening universes, series, and projects
-  - [ ] add a "pick up where you left off" widget for recently touched projects or library items
-  - [ ] make "pick up where you left off" open the selected project or library item
-  - [ ] add dashboard summary stats for universes, series, projects, and recent writing activity
-  - [ ] add dashboard widget visibility customization
-  - [ ] persist dashboard widget visibility preferences
-  - [ ] add dashboard loading, error, and empty states
+- [ ] [Dashboard page](dashboard.md)
   - [x] add a getting started point for brand new users
 - [ ] Getting Started page
 - [ ] create a modal for changing the theme (triggered from the nav menu's "Change Theme" item)

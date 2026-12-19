@@ -4,6 +4,7 @@ Home screen = three stacked sections. No generative features; the wiki agent onl
 
 ## 1. Recent stories (last three worked on)
 
+- [x] Getting Started button for empty library
 - [ ] Track "last worked on" timestamp per project
 - [ ] Render the three most recent as cover icons
 - [ ] Default cover: generic book SVG
