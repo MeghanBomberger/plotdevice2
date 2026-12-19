@@ -80,7 +80,6 @@
 
 - [x] build settings menu
 - [ ] [Dashboard page](dashboard.md)
-  - [x] add a getting started point for brand new users
 - [ ] Getting Started page
 - [ ] create a modal for changing the theme (triggered from the nav menu's "Change Theme" item)
 - [ ] add options to settings menu for:

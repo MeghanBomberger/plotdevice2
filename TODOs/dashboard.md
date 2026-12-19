@@ -6,6 +6,25 @@ Home screen = three stacked sections. No generative features; the wiki agent onl
 
 - [x] Getting Started button for empty library
 - [ ] Track "last worked on" timestamp per project
+  - [x] Pick an icon for universes
+  - [x] Pick an icon for series
+  - [x] Pick an icon for projects
+  - [x] Pick an icon for locations
+  - [x] Pick an icon for characters
+  - [x] Pick an icon for items
+  - [x] Pick an icon for scenes
+  - [x] Pick an icon for scene options
+  - [x] Pick an icon for story points
+  - [x] Pick an icon for condition groups
+  - [x] Pick an icon for statuses
+  - [x] Pick an icon for attribute definitions
+  - [x] Pick an icon for panels
+  - [x] Pick an icon for panel components
+  - [x] Pick an icon for panel entries
+  - [x] Pick an icon for weather
+  - [ ] Pick an icon for seasons
+  - [ ] Pick an icon for wind tiers
+  - [ ] Pick an icon for season wind configs
 - [ ] Render the three most recent as cover icons
 - [ ] Default cover: generic book SVG
 - [ ] Assign a random accent color from a curated palette that fits the crumpled-paper aesthetic

@@ -1,0 +1,56 @@
+.last-worked {
+  min-width: 0;
+}
+
+.last-worked-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.last-worked-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+.last-worked-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-card);
+}
+
+.last-worked-cover {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.last-worked-cover--missing {
+  display: block;
+  background: var(--danger);
+}
+
+.last-worked-details {
+  min-width: 0;
+}
+
+.last-worked-name {
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.last-worked-date {
+  color: var(--text-muted);
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+}
