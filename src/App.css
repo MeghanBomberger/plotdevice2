@@ -30,6 +30,15 @@
   flex-wrap: wrap;
 }
 
+.brand-home {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+
 .brand-icon {
   background: var(--active-bg);
   border-radius: 50%;

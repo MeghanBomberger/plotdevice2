@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom'
+import { Link, Outlet } from 'react-router-dom'
 import AccountMenu from './components/AccountMenu'
 import typewriter from './assets/typewriter.svg'
 import './App.css'
@@ -9,13 +9,15 @@ export default function App() {
       <div className="paper">
 
         <header className="paper-header">
-          <div className="brand-icon">
-            <img src={typewriter} alt="" />
-          </div>
-          <div className="brand-text">
-            <span className="brand-title">PlotDevice</span>
-            <span className="brand-sub">What should we write?</span>
-          </div>
+          <Link className="brand-home" to="/" aria-label="PlotDevice dashboard">
+            <div className="brand-icon">
+              <img src={typewriter} alt="" />
+            </div>
+            <div className="brand-text">
+              <span className="brand-title">PlotDevice</span>
+              <span className="brand-sub">What should we write?</span>
+            </div>
+          </Link>
           <AccountMenu />
         </header>
 
