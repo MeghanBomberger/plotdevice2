@@ -87,7 +87,8 @@
   - [ ] add dashboard widget visibility customization
   - [ ] persist dashboard widget visibility preferences
   - [ ] add dashboard loading, error, and empty states
-  - [ ] add a getting started point for brand new users
+  - [x] add a getting started point for brand new users
+- [ ] Getting Started page
 - [ ] create a modal for changing the theme (triggered from the nav menu's "Change Theme" item)
 - [ ] add options to settings menu for:
   - [ ] clear cache data and resync from DB
