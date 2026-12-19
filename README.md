@@ -1,6 +1,6 @@
 # PlotDevice Writer
 
-A mobile authoring tool for writing Choose Your Own Adventure style stories for games. Built with React Native and Expo.
+A desktop and mobile-responsive web authoring tool for writing Choose Your Own Adventure style stories for games. Built with React and Vite.
 
 PlotDevice Writer is the **writing side only** — it helps authors plan, organize, and manage their CYOA narratives. It is not a game engine and does not run or play stories.
 
@@ -53,7 +53,7 @@ Custom author-reference screens built from a grid of components, with data entri
 
 | Layer | Tech |
 | --- | --- |
-| Framework | React Native + Expo Router |
+| Framework | React + Vite |
 | Language | TypeScript |
 | Backend | Supabase |
 
@@ -62,17 +62,15 @@ Custom author-reference screens built from a grid of components, with data entri
 ## Project Structure
 
 ```text
-app/          # Expo Router screens and layouts
-assets/       # Images and icons
 src/
   api/        # Supabase client and API layer
   components/ # Shared UI components
-  constants/  # App-wide constant values and default data
   context/    # React context providers
-  db/         # Database setup, schema, migrations
-  hooks/      # Custom React hooks
+  pages/      # Routed application pages
+  assets/     # Images and icons
   types/      # TypeScript types and interfaces
-  utils/      # Utility and helper functions
+supabase/
+  migrations/ # Supabase SQL migrations
 ```
 
 ---
@@ -82,7 +80,6 @@ src/
 ### Prerequisites
 
 - Node.js
-- Expo CLI (`npm install -g expo-cli`)
 - A Supabase project
 
 ### Setup
@@ -90,8 +87,8 @@ src/
 1. Clone the repo
 
    ```bash
-   git clone git@github.com:MeghanBomberger/PlotDevice.git
-   cd PlotDevice/PlotDeviceWriter
+   git clone git@github.com:MeghanBomberger/plotdevice2.git
+   cd plotdevice2
    ```
 
 2. Install dependencies
@@ -100,15 +97,15 @@ src/
    npm install
    ```
 
-3. Create a `.env` file in the project root with your Supabase credentials:
+3. Create `.env.local` in the project root with your Supabase credentials:
 
    ```env
-   EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
-   EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_anon_key
+   VITE_SUPABASE_URL=your_supabase_url
+   VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
    ```
 
 4. Start the development server
 
    ```bash
-   npx expo start
+   npm run dev
    ```
