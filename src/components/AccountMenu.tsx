@@ -39,6 +39,9 @@ export default function AccountMenu() {
         className={`account-menu-dropdown${menuOpen ? " account-menu-dropdown--open" : ""}`}
         aria-hidden={!menuOpen}
       >
+        <button>
+          Settings
+        </button>
         <button
           type="button"
           tabIndex={menuOpen ? 0 : -1}
