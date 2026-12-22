@@ -165,7 +165,7 @@ export default function LastWorked({ universes, series, projects }: LastWorkedPr
       </h2>
       <div className="last-worked-list">
         {recentItems.map(item => (
-          <article className="last-worked-item" key={item.id}>
+          <button className="last-worked-item" type="button" key={item.id}>
             {item.icon ? (
               <img className="last-worked-cover" src={item.icon} alt="" />
             ) : (
@@ -177,9 +177,10 @@ export default function LastWorked({ universes, series, projects }: LastWorkedPr
                 {new Date(item.updatedAt).toLocaleDateString()}
               </time>
             </div>
-          </article>
+          </button>
         ))}
       </div>
+      <div className="last-worked-divider" aria-hidden="true" />
     </section>
   )
 }
