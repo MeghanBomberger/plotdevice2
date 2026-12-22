@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { signOut } from '../api/auth'
-import cheeseburger from '../assets/cheeseburger.svg'
-import close from '../assets/cancel (2).svg'
+import { signOut } from '../../api/auth'
+import cheeseburger from '../../assets/cheeseburger.svg'
+import close from '../../assets/cancel (2).svg'
 import './AccountMenu.css'
 
 export default function AccountMenu() {

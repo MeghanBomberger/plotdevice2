@@ -6,6 +6,7 @@ import RequireAuth from './components/RequireAuth'
 import App from './App'
 import Dashboard from './pages/Dashboard'
 import GettingStarted from './pages/GettingStarted'
+import Library from './pages/Library'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import '@fontsource/andika'
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Dashboard /> },
       { path: 'getting-started', element: <GettingStarted /> },
+      { path: 'library', element: <Library /> },
       { path: '*', element: <NotFound /> },
     ],
   },

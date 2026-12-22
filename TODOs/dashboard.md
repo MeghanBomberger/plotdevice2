@@ -25,13 +25,8 @@ Home screen = three stacked sections. No generative features; the wiki agent onl
   - [ ] Pick an icon for seasons
   - [ ] Pick an icon for wind tiers
   - [ ] Pick an icon for season wind configs
-- [ ] Render the three most recent as cover icons
-- [ ] Default cover: generic book SVG
-- [ ] Assign a random accent color from a curated palette that fits the crumpled-paper aesthetic
-- [ ] Let the user customize the cover color
-- [ ] Let the user upload their own cover image
-- [ ] Optional: offer a few book silhouette styles, not just color
-- [ ] Tap a cover to open that project
+  - [x] Make button section
+  - [ ] Add actions to the button section (this is after each of those forms are created)
 
 ## 2. Top priority todos
 
