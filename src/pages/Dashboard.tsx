@@ -5,7 +5,7 @@ import { getSeries } from "../api/series"
 import { getProjects } from "../api/projects"
 import type { Project, Series, UniverseWithSeries } from "../types"
 import startArtwork from "../assets/maybe/006-start.svg"
-import LastWorked from "../components/LastWorked"
+import LastWorked from "../components/dashboard/LastWorked"
 import "./Dashboard.css"
 
 const WIDGET_PREFS_KEY = "pd-dashboard-widgets"

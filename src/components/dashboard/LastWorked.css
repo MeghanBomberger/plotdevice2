@@ -3,32 +3,6 @@
   font-family: var(--font-hand);
 }
 
-.last-worked-divider {
-  height: 1px;
-  margin-top: 1.25rem;
-  background: var(--ocean-4);
-  box-shadow: 0 0.075rem 0.075rem color-mix(in srgb, var(--shadow-color) 35%, transparent);
-}
-
-.last-worked-heading {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-cursive);
-  font-size: 1.75rem;
-  color: var(--text-muted);
-  text-shadow: 0 0.2rem 0.35rem var(--shadow-color);
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.last-worked-heading::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: var(--ocean-4);
-  box-shadow: 0 0.075rem 0.075rem color-mix(in srgb, var(--shadow-color) 35%, transparent);
-}
-
 .last-worked-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));

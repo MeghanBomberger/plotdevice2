@@ -1,22 +1,23 @@
 import { useEffect, useState } from "react"
-import { supabase } from "../api/supabase"
-import type { Project, Series, Universe } from "../types"
-import universeIcon from "../assets/018-universe.svg"
-import seriesIcon from "../assets/series-book.png"
-import projectIcon from "../assets/knowledge.png"
-import locationIcon from "../assets/michigan.png"
-import panelIcon from "../assets/004-arcade.svg"
-import panelComponentIcon from "../assets/001-joystick.svg"
-import attributeDefinitionIcon from "../assets/001-spell.svg"
-import characterIcon from "../assets/003-woman.svg"
-import sceneIcon from "../assets/005-mobile-phone.svg"
-import sceneOptionIcon from "../assets/007-witchcraft.svg"
-import storyPointIcon from "../assets/013-fortune-telling.svg"
-import itemIcon from "../assets/014-witchcraft.svg"
-import conditionGroupIcon from "../assets/018-cauldron.svg"
-import statusIcon from "../assets/019-spell.svg"
-import weatherIcon from "../assets/night.png"
-import panelEntryIcon from "../assets/unicorn.png"
+import { supabase } from "../../api/supabase"
+import type { Project, Series, Universe } from "../../types"
+import universeIcon from "../../assets/018-universe.svg"
+import seriesIcon from "../../assets/series-book.png"
+import projectIcon from "../../assets/knowledge.png"
+import locationIcon from "../../assets/michigan.png"
+import panelIcon from "../../assets/004-arcade.svg"
+import panelComponentIcon from "../../assets/001-joystick.svg"
+import attributeDefinitionIcon from "../../assets/001-spell.svg"
+import characterIcon from "../../assets/003-woman.svg"
+import sceneIcon from "../../assets/005-mobile-phone.svg"
+import sceneOptionIcon from "../../assets/007-witchcraft.svg"
+import storyPointIcon from "../../assets/013-fortune-telling.svg"
+import itemIcon from "../../assets/014-witchcraft.svg"
+import conditionGroupIcon from "../../assets/018-cauldron.svg"
+import statusIcon from "../../assets/019-spell.svg"
+import weatherIcon from "../../assets/night.png"
+import panelEntryIcon from "../../assets/unicorn.png"
+import SectionHeader from "../SectionHeader"
 import "./LastWorked.css"
 
 type LastWorkedProps = {
@@ -160,9 +161,7 @@ export default function LastWorked({ universes, series, projects }: LastWorkedPr
 
   return (
     <section className="last-worked" aria-labelledby="last-worked-heading">
-      <h2 id="last-worked-heading" className="last-worked-heading">
-        Last worked
-      </h2>
+      <SectionHeader id="last-worked-heading" title="Last worked" />
       <div className="last-worked-list">
         {recentItems.map(item => (
           <button className="last-worked-item" type="button" key={item.id}>
@@ -180,7 +179,6 @@ export default function LastWorked({ universes, series, projects }: LastWorkedPr
           </button>
         ))}
       </div>
-      <div className="last-worked-divider" aria-hidden="true" />
     </section>
   )
 }
