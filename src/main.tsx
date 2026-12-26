@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard'
 import GettingStarted from './pages/GettingStarted'
 import Library from './pages/Library'
 import WritingDesk from './pages/WritingDesk'
+import { writingDeskGroups } from './pages/writingDeskChoices'
 import Login from './pages/Login'
 import NotFound from './pages/NotFound'
 import '@fontsource/andika'
@@ -35,6 +36,9 @@ const router = createBrowserRouter([
       { path: 'getting-started', element: <GettingStarted /> },
       { path: 'library', element: <Library /> },
       { path: 'writing-desk', element: <WritingDesk /> },
+      ...writingDeskGroups.flatMap(group =>
+        group.choices.map(({ path }) => ({ path: `writer/${path}`, element: <></> })),
+      ),
       { path: '*', element: <NotFound /> },
     ],
   },

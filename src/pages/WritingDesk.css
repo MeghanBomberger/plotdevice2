@@ -32,16 +32,17 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 8rem;
+  width: 6.5rem;
   gap: 0.35rem;
-  min-height: 10rem;
+  min-height: 8rem;
   padding: 0.5rem;
   border: 0;
   background: transparent;
   color: var(--text-primary);
   font-family: var(--font-hand);
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   line-height: 1;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -64,8 +65,8 @@
 }
 
 .writing-desk-choice img {
-  width: 5rem;
-  height: 5rem;
+  width: 4rem;
+  height: 4rem;
   object-fit: contain;
   filter: drop-shadow(0.15rem 0.25rem 0.2rem var(--shadow-color));
   transform: rotate(var(--sticker-tilt));
@@ -73,8 +74,7 @@
 }
 
 .writing-desk-choice:hover img,
-.writing-desk-choice:focus-visible img,
-.writing-desk-choice[aria-pressed="true"] img {
+.writing-desk-choice:focus-visible img {
   filter: drop-shadow(0.15rem 0.25rem 0.2rem var(--shadow-color))
     drop-shadow(0 0 0.3rem var(--accent-alt));
   transform: rotate(var(--sticker-tilt)) scale(1.08);

@@ -133,7 +133,7 @@ export default function Dashboard() {
         <button
           className="dash-start-button"
           type="button"
-          onClick={() => navigate("/getting-started")}
+          onClick={() => navigate("/writing-desk")}
         >
           <span className="dash-start-label">Where shall we begin?</span>
           <img
