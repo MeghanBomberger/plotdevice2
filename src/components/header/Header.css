@@ -54,12 +54,12 @@
   color: var(--text-muted);
 }
 
+.header-writing-desk-button,
 .header-library-button {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-left: auto;
   width: 2.25rem;
   height: 2.25rem;
   padding: 0;
@@ -69,6 +69,11 @@
   cursor: pointer;
 }
 
+.header-writing-desk-button {
+  margin-left: auto;
+}
+
+.header-writing-desk-icon,
 .header-library-icon {
   position: absolute;
   width: 1.75rem;
@@ -78,12 +83,24 @@
   transition: opacity 180ms ease-in-out, rotate 180ms ease-in-out, scale 180ms ease-in-out;
 }
 
+.header-writing-desk-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.header-writing-desk-icon--default {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.header-writing-desk-icon--default,
 .header-library-icon--default {
   opacity: 1;
   rotate: 0deg;
   scale: 1;
 }
 
+.header-writing-desk-icon--active,
 .header-library-icon--active {
   width: 1.6rem;
   height: 1.6rem;
@@ -92,6 +109,14 @@
   scale: 0.7;
 }
 
+.header-writing-desk-icon--active {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+.header-writing-desk-button:hover .header-writing-desk-icon--default,
+.header-writing-desk-button:focus-visible .header-writing-desk-icon--default,
+.header-writing-desk-button--active .header-writing-desk-icon--default,
 .header-library-button:hover .header-library-icon--default,
 .header-library-button:focus-visible .header-library-icon--default,
 .header-library-button--active .header-library-icon--default {
@@ -100,10 +125,20 @@
   scale: 0.7;
 }
 
+.header-writing-desk-button:hover .header-writing-desk-icon--active,
+.header-writing-desk-button:focus-visible .header-writing-desk-icon--active,
+.header-writing-desk-button--active .header-writing-desk-icon--active,
 .header-library-button:hover .header-library-icon--active,
 .header-library-button:focus-visible .header-library-icon--active,
 .header-library-button--active .header-library-icon--active {
   opacity: 1;
   rotate: 0deg;
   scale: 1;
+}
+
+.header-writing-desk-button--active .header-writing-desk-icon--active,
+.header-library-button--active .header-library-icon--active {
+  filter: invert(1)
+    drop-shadow(0 0 0.2rem var(--accent-alt))
+    drop-shadow(0 0 0.45rem var(--accent-alt));
 }
