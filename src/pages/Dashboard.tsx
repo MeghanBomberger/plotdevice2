@@ -143,11 +143,7 @@ export default function Dashboard() {
           />
         </button>
       )}
-      <LastWorked
-        universes={active.universes}
-        series={active.series}
-        projects={active.projects}
-      />
+      <LastWorked />
 
       {/* <div className="dash-tools">
         <button className="dash-customize" onClick={() => setCustomizing(c => !c)}>

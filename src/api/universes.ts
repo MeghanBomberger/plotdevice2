@@ -19,6 +19,8 @@ export async function removeUniverseWithContents(
   action: UniverseRemovalAction,
   seriesIds: string[],
   projectIds: string[],
+  crossLinkedProjectIds: string[],
+  includeCrossLinkedProjects: boolean | null,
   targetId: string | null,
 ) {
   const { error } = await supabase.rpc("remove_universe_with_contents", {
@@ -26,6 +28,8 @@ export async function removeUniverseWithContents(
     p_action: action,
     p_series_ids: seriesIds,
     p_project_ids: projectIds,
+    p_cross_linked_project_ids: crossLinkedProjectIds,
+    p_include_cross_linked_projects: includeCrossLinkedProjects,
     p_target_id: targetId,
   })
   if (error) throw error

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import { supabase } from "../../api/supabase"
-import type { Project, Series, Universe } from "../../types"
 import universeIcon from "../../assets/018-universe.svg"
 import seriesIcon from "../../assets/series-book.png"
 import projectIcon from "../../assets/knowledge.png"
@@ -14,18 +13,11 @@ import sceneIcon from "../../assets/005-mobile-phone.svg"
 import sceneOptionIcon from "../../assets/007-witchcraft.svg"
 import storyPointIcon from "../../assets/013-fortune-telling.svg"
 import itemIcon from "../../assets/014-witchcraft.svg"
-import conditionGroupIcon from "../../assets/018-cauldron.svg"
 import statusIcon from "../../assets/019-spell.svg"
 import weatherIcon from "../../assets/night.png"
 import panelEntryIcon from "../../assets/unicorn.png"
 import SectionHeader from "../SectionHeader"
 import "./LastWorked.css"
-
-type LastWorkedProps = {
-  universes: Universe[]
-  series: Series[]
-  projects: Project[]
-}
 
 type LastWorkedItem = {
   id: string
@@ -35,43 +27,33 @@ type LastWorkedItem = {
   icon?: string
 }
 
-const tables = [
-  "locations",
-  "characters",
-  "items",
-  "scenes",
-  "scene_options",
-  "story_points",
-  "condition_groups",
-  "statuses",
-  "attribute_definitions",
-  "panels",
-  "panel_components",
-  "panel_entries",
-  "weather",
-  "seasons",
-  "wind_tiers",
-  "season_wind_configs",
+const sources = [
+  { table: "universes", kind: "universe", columns: "id,name,updated_at", archived: true },
+  { table: "series", kind: "series", columns: "id,name,updated_at", archived: true },
+  { table: "projects", kind: "project", columns: "id,name,updated_at", archived: true },
+  { table: "locations", kind: "location", columns: "id,name,updated_at", owner: "project" },
+  { table: "characters", kind: "character", columns: "id,name,updated_at", owner: "project" },
+  { table: "items", kind: "item", columns: "id,name,updated_at", owner: "project" },
+  { table: "scenes", kind: "scene", columns: "id,name,updated_at", owner: "project" },
+  { table: "scene_options", kind: "scene_option", columns: "id,label,updated_at", owner: "scene" },
+  { table: "story_points", kind: "story_point", columns: "id,name,updated_at", owner: "project" },
+  { table: "statuses", kind: "status", columns: "id,name,updated_at", owner: "project" },
+  { table: "attribute_definitions", kind: "attribute_definition", columns: "id,name,updated_at", owner: "project" },
+  { table: "panels", kind: "panel", columns: "id,name,updated_at", owner: "project" },
+  { table: "panel_components", kind: "panel_component", columns: "id,label,key,type,updated_at", owner: "panel" },
+  { table: "panel_entries", kind: "panel_entry", columns: "id,updated_at", owner: "panel" },
+  { table: "weather", kind: "weather", columns: "id,date,updated_at", owner: "project" },
+  { table: "seasons", kind: "season", columns: "id,name,updated_at", owner: "project" },
+  { table: "wind_tiers", kind: "wind_tier", columns: "id,label,updated_at", owner: "project" },
+  { table: "season_wind_configs", kind: "season_wind_config", columns: "id,updated_at", owner: "season" },
 ] as const
 
-const kinds: Record<(typeof tables)[number], string> = {
-  locations: "location",
-  characters: "character",
-  items: "item",
-  scenes: "scene",
-  scene_options: "scene_option",
-  story_points: "story_point",
-  condition_groups: "condition_group",
-  statuses: "status",
-  attribute_definitions: "attribute_definition",
-  panels: "panel",
-  panel_components: "panel_component",
-  panel_entries: "panel_entry",
-  weather: "weather",
-  seasons: "season",
-  wind_tiers: "wind_tier",
-  season_wind_configs: "season_wind_config",
-}
+const ownership = {
+  project: { select: "projects!project_id!inner()", archiveColumn: "projects.archived_at" },
+  scene: { select: "scenes!scene_id!inner(projects!project_id!inner())", archiveColumn: "scenes.projects.archived_at" },
+  panel: { select: "panels!panel_id!inner(projects!project_id!inner())", archiveColumn: "panels.projects.archived_at" },
+  season: { select: "seasons!season_id!inner(projects!project_id!inner())", archiveColumn: "seasons.projects.archived_at" },
+} as const
 
 const icons: Record<string, string> = {
   universe: universeIcon,
@@ -86,7 +68,6 @@ const icons: Record<string, string> = {
   scene_option: sceneOptionIcon,
   story_point: storyPointIcon,
   item: itemIcon,
-  condition_group: conditionGroupIcon,
   status: statusIcon,
   weather: weatherIcon,
   panel_entry: panelEntryIcon,
@@ -101,68 +82,72 @@ function displayName(kind: string, row: Record<string, unknown>) {
   return kind.replaceAll("_", " ")
 }
 
-export default function LastWorked({ universes, series, projects }: LastWorkedProps) {
-  const [extraItems, setExtraItems] = useState<LastWorkedItem[]>([])
+export default function LastWorked() {
+  const [items, setItems] = useState<LastWorkedItem[]>([])
+  const [failedSources, setFailedSources] = useState<string[]>([])
 
   useEffect(() => {
+    let active = true
     void Promise.allSettled(
-      tables.map(async table => {
-        const { data, error } = await supabase.from(table).select("*")
+      sources.map(async source => {
+        const owner = "owner" in source ? ownership[source.owner] : null
+        let query = supabase.from(source.table).select(
+          owner ? `${source.columns},${owner.select}` : source.columns,
+        )
+        if ("archived" in source && source.archived) {
+          query = query.is("archived_at", null)
+        } else if (owner) {
+          query = query.is(owner.archiveColumn, null)
+        }
+        const { data, error } = await query
+          .order("updated_at", { ascending: false, nullsFirst: false })
+          .order("id", { ascending: true })
+          .limit(3)
+          .overrideTypes<Record<string, unknown>[], { merge: false }>()
         if (error) throw error
         return (data ?? []).map(row => {
-          const kind = kinds[table]
-          const updatedAt = typeof row.updated_at === "string" ? row.updated_at : ""
+          const kind = source.kind
+          if ((typeof row.id !== "string" && typeof row.id !== "number") ||
+              typeof row.updated_at !== "string" || !row.updated_at) {
+            throw new Error(`Invalid recent item from ${source.table}`)
+          }
           return {
             id: `${kind}-${String(row.id)}`,
             kind,
             name: displayName(kind, row),
-            updatedAt,
+            updatedAt: row.updated_at,
             icon: icons[kind],
           }
         })
       }),
     )
       .then(results => {
-        setExtraItems(
+        if (!active) return
+        setItems(
           results.flatMap(result => (result.status === "fulfilled" ? result.value : [])),
         )
+        setFailedSources(results.flatMap((result, index) =>
+          result.status === "rejected" ? [sources[index].table.replaceAll("_", " ")] : [],
+        ))
       })
+    return () => { active = false }
   }, [])
 
-  const baseItems: LastWorkedItem[] = [
-    ...universes.map(item => ({
-      id: `universe-${item.id}`,
-      kind: "universe",
-      name: item.name,
-      updatedAt: item.updated_at,
-      icon: universeIcon,
-    })),
-    ...series.map(item => ({
-      id: `series-${item.id}`,
-      kind: "series",
-      name: item.name,
-      updatedAt: item.updated_at,
-      icon: seriesIcon,
-    })),
-    ...projects.map(item => ({
-      id: `project-${item.id}`,
-      kind: "project",
-      name: item.name,
-      updatedAt: item.updated_at,
-      icon: projectIcon,
-    })),
-  ]
-
-  const recentItems = [...baseItems, ...extraItems]
+  const recentItems = items
     .filter(item => item.updatedAt)
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 3)
 
-  if (recentItems.length === 0) return null
+  if (recentItems.length === 0 && failedSources.length === 0) return null
 
   return (
     <section className="last-worked" aria-labelledby="last-worked-heading">
       <SectionHeader id="last-worked-heading" title="Last worked" />
+      {failedSources.length > 0 && (
+        <p className="last-worked-error" role="alert">
+          Could not load recent items from: {failedSources.join(", ")}.
+        </p>
+      )}
       <div className="last-worked-list">
         {recentItems.map(item => {
           const content = (
