@@ -104,6 +104,8 @@ supabase/
    VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
    ```
 
+   Optionally, set `VITE_DASHBOARD_SHOW_GETTING_STARTED=true` to show the getting-started button even when the library is not empty.
+
 4. Start the development server
 
    ```bash

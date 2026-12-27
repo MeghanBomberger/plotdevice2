@@ -4,7 +4,7 @@ import { getUniverses } from "../api/universes"
 import { getSeries } from "../api/series"
 import { getProjects } from "../api/projects"
 import type { Project, Series, UniverseWithSeries } from "../types"
-import startArtwork from "../assets/maybe/006-start.svg"
+import startArtwork from "../assets/006-start.svg"
 import LastWorked from "../components/dashboard/LastWorked"
 import "./Dashboard.css"
 
