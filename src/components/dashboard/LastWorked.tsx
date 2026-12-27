@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Link } from "react-router-dom"
 import { supabase } from "../../api/supabase"
 import type { Project, Series, Universe } from "../../types"
 import universeIcon from "../../assets/018-universe.svg"
@@ -163,21 +164,30 @@ export default function LastWorked({ universes, series, projects }: LastWorkedPr
     <section className="last-worked" aria-labelledby="last-worked-heading">
       <SectionHeader id="last-worked-heading" title="Last worked" />
       <div className="last-worked-list">
-        {recentItems.map(item => (
-          <button className="last-worked-item" type="button" key={item.id}>
-            {item.icon ? (
-              <img className="last-worked-cover" src={item.icon} alt="" />
-            ) : (
-              <span className="last-worked-cover last-worked-cover--missing" aria-hidden="true" />
-            )}
-            <div className="last-worked-details">
-              <h3 className="last-worked-name">{item.name}</h3>
-              <time className="last-worked-date" dateTime={item.updatedAt}>
-                {new Date(item.updatedAt).toLocaleDateString()}
-              </time>
-            </div>
-          </button>
-        ))}
+        {recentItems.map(item => {
+          const content = (
+            <>
+              {item.icon ? (
+                <img className="last-worked-cover" src={item.icon} alt={item.kind === "universe" ? "A star-filled purple sky with planets." : ""} />
+              ) : (
+                <span className="last-worked-cover last-worked-cover--missing" aria-hidden="true" />
+              )}
+              <div className="last-worked-details">
+                <h3 className="last-worked-name">{item.name}</h3>
+                <time className="last-worked-date" dateTime={item.updatedAt}>
+                  {new Date(item.updatedAt).toLocaleDateString()}
+                </time>
+              </div>
+            </>
+          )
+          return item.kind === "universe" ? (
+            <Link className="last-worked-item" to={`/writer/universe/${item.id.slice("universe-".length)}`} key={item.id}>
+              {content}
+            </Link>
+          ) : (
+            <button className="last-worked-item" type="button" key={item.id}>{content}</button>
+          )
+        })}
       </div>
     </section>
   )

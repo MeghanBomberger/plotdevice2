@@ -12,6 +12,25 @@ export type UpdateUniverseInput = {
   archived_at?: string | null
 }
 
+export type UniverseRemovalAction = "delete" | "detach" | "reassign" | "archive"
+
+export async function removeUniverseWithContents(
+  id: string,
+  action: UniverseRemovalAction,
+  seriesIds: string[],
+  projectIds: string[],
+  targetId: string | null,
+) {
+  const { error } = await supabase.rpc("remove_universe_with_contents", {
+    p_universe_id: id,
+    p_action: action,
+    p_series_ids: seriesIds,
+    p_project_ids: projectIds,
+    p_target_id: targetId,
+  })
+  if (error) throw error
+}
+
 // ── Create ────────────────────────────────────────────────────────────────────
 
 export async function createUniverse(input: CreateUniverseInput) {

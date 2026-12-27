@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from "react-router-dom"
+import { Link, matchPath, useLocation, useNavigate } from "react-router-dom"
 import AccountMenu from "./AccountMenu"
 import typewriter from "../../assets/typewriter.svg"
 import notebook from "../../assets/016-notebook.svg"
@@ -14,7 +14,8 @@ export default function Header() {
   const pathname = location.pathname.replace(/\/+$/, "")
   const currentWriter = writingDeskGroups
     .flatMap(group => group.choices)
-    .find(choice => pathname === `/writer/${choice.path}`)
+    .find(choice => pathname === `/writer/${choice.path}` ||
+      (choice.path === "universe" && matchPath("/writer/universe/:id", pathname)))
   const writingDeskActive = pathname === "/writing-desk" || Boolean(currentWriter)
   const libraryActive = location.pathname === "/library"
 
