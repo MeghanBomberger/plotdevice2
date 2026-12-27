@@ -58,4 +58,6 @@
   --accent-alt: #8313b5;
   --accent-alt-hover: #9a0e86;
   --accent-alt-text: #ffffff;
+
+  --shadow-color: rgb(0 0 0 / 0.45);
 }

@@ -23,6 +23,21 @@ A shared fictional world that can contain multiple series.
 | `updateManyUniverses(ids, input)` | Apply the same update to multiple universes by id array. Returns updated rows. |
 | `deleteUniverse(id)` | Delete a single universe by id. |
 | `deleteManyUniverses(ids)` | Delete multiple universes by id array. |
+| `removeUniverseWithContents(id, action, seriesIds, projectIds, targetId)` | Call the transactional removal function after reviewing the universe's contents. |
+
+### Universe writer
+
+The writer creates universes at `/writer/universe` and edits them at
+`/writer/universe/:id`. Its delete dialog can delete the universe and contents,
+detach them, reassign them to another universe, or archive them together.
+It checks the reviewed series and project IDs again before making changes.
+
+The transactional function is supplied in
+[`supabase/sql/remove_universe_with_contents.sql`](../../../supabase/sql/remove_universe_with_contents.sql).
+Apply it in the Supabase SQL editor before using the delete dialog. It uses
+the caller's permissions and requires the `archived_at` fields used by the app
+on universes, series, and projects. If a database constraint prevents an
+operation, the entire transaction rolls back.
 
 ### Input types
 

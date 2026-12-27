@@ -1,0 +1,147 @@
+.universe-writer {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  max-width: 28rem;
+  min-height: 100%;
+  margin: 0 auto;
+}
+
+.universe-writer h1 {
+  margin: 0 0 1rem;
+  color: var(--chip-text);
+  font-family: var(--font-cursive-bold);
+  font-size: 1.75rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+.universe-writer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.universe-writer-form > label,
+.universe-writer-target {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--text-secondary);
+  font-family: var(--font-cursive);
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+
+.universe-writer-form input,
+.universe-writer-form textarea,
+.universe-writer-target select {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font: 1rem/1.5 var(--font-display);
+}
+
+.universe-writer-form textarea {
+  resize: vertical;
+}
+
+.universe-writer :is(input, textarea, select, button):focus-visible {
+  outline: 2px solid var(--chip-text);
+  outline-offset: 2px;
+}
+
+.universe-writer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.universe-writer-form .universe-writer-actions {
+  justify-content: center;
+}
+
+.universe-writer button {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--chip-border);
+  border-radius: 9999px;
+  background: var(--active-bg);
+  color: var(--text-primary);
+  font: 600 1.25rem/1.2 var(--font-hand);
+  cursor: pointer;
+}
+
+.universe-writer button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.universe-writer button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.universe-writer button.universe-writer-primary {
+  border-color: var(--accent-alt);
+  background: var(--accent-alt);
+  color: var(--accent-alt-text);
+}
+
+.universe-writer button.universe-writer-delete {
+  align-self: flex-start;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.universe-writer-form button.universe-writer-delete {
+  align-self: center;
+}
+
+.universe-writer-error {
+  color: var(--danger);
+}
+
+.universe-writer-dialog {
+  max-width: min(36rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--bg-content);
+  color: var(--text-body);
+  font-family: var(--font-body);
+}
+
+.universe-writer-dialog::backdrop {
+  background: var(--shadow-color);
+}
+
+.universe-writer-dialog h2 {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.universe-writer-dialog fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+}
+
+.universe-writer-dialog fieldset label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.universe-writer-target {
+  margin: 1rem 0;
+}
+
+.universe-writer-target span {
+  font: 0.9rem/1.5 var(--font-body);
+}

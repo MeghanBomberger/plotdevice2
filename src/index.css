@@ -1,14 +1,18 @@
 @import './colors.css';
 
 :root {
-  /* body alt: swap --font-body to 'Varela Round' if Andika sours */
+  /* Content fonts; Varela Round is the body alternative. */
   --font-body: 'Andika', system-ui, sans-serif;
   --font-body-alt: 'Varela Round', system-ui, sans-serif;
   --font-display: 'Playfair Display Variable', Georgia, serif;
-  --font-hand: 'Caveat Variable', cursive;
+
+  /* Label and specialty fonts, in hierarchy order; Sassy Frass is accent-only. */
   --font-cursive-bold: 'Yesteryear', cursive;
-  --font-cursive: 'Ms Madi', cursive;
   --font-cursive-soft: 'Sassy Frass', cursive;
+  --font-cursive: 'Ms Madi', cursive;
+  --font-hand: 'Caveat Variable', cursive;
+
+  /* Logo font. */
   --font-logo: 'Uncial Antiqua', var(--font-display);
 
   font-family: var(--font-body);

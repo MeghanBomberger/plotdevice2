@@ -1,0 +1,69 @@
+.last-worked {
+  min-width: 0;
+  font-family: var(--font-hand);
+}
+
+.last-worked-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+}
+
+.last-worked-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0.45rem 0.75rem 0.35rem 0.65rem;
+  background: var(--ocean-8);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: inset 0 0.2rem 0.35rem color-mix(in srgb, var(--shadow-color) 65%, transparent);
+  transition: box-shadow 180ms ease, transform 180ms ease;
+  transform: scale(1);
+}
+
+.last-worked-item:hover,
+.last-worked-item:focus-visible {
+  transform: scale(1.025);
+  box-shadow:
+    inset 0 0.15rem 0.25rem color-mix(in srgb, var(--shadow-color) 65%, transparent),
+    0 0 0.35rem color-mix(in srgb, var(--accent-alt) 35%, transparent);
+}
+
+.last-worked-cover {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+  flex: 0 0 auto;
+  filter: saturate(0.65) contrast(1.05);
+}
+
+.last-worked-cover--missing {
+  display: block;
+  background: var(--danger);
+}
+
+.last-worked-details {
+  min-width: 0;
+}
+
+.last-worked-name {
+  overflow: hidden;
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.last-worked-date {
+  color: var(--text-muted);
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+}

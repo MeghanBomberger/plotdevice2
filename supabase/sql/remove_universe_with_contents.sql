@@ -1,0 +1,135 @@
+-- Apply in the Supabase SQL editor. Each call runs as one transaction and uses
+-- the caller's permissions and row-level security policies.
+create or replace function public.remove_universe_with_contents(
+  p_universe_id uuid,
+  p_action text,
+  p_series_ids uuid[],
+  p_project_ids uuid[],
+  p_target_id uuid default null
+)
+returns void
+language plpgsql
+security invoker
+set search_path = ''
+as $$
+declare
+  v_series_ids uuid[];
+  v_project_ids uuid[];
+  v_expected_series_ids uuid[];
+  v_expected_project_ids uuid[];
+  v_archived_at timestamptz := now();
+  v_affected bigint;
+  v_expected bigint;
+begin
+  if auth.uid() is null then
+    raise exception 'Authentication required';
+  end if;
+  if p_action is null or p_action not in ('delete', 'detach', 'reassign', 'archive') then
+    raise exception 'Invalid universe action';
+  end if;
+  if p_series_ids is null or p_project_ids is null then
+    raise exception 'The universe contents must be reviewed before continuing';
+  end if;
+
+  perform 1 from public.universes where id = p_universe_id for update;
+  if not found then
+    raise exception 'Universe not found or not accessible';
+  end if;
+
+  if p_action = 'reassign' then
+    if p_target_id is null or p_target_id = p_universe_id then
+      raise exception 'Choose a different destination universe';
+    end if;
+    perform 1 from public.universes
+      where id = p_target_id and archived_at is null for update;
+    if not found then
+      raise exception 'Destination universe not found or not accessible';
+    end if;
+  elsif p_target_id is not null then
+    raise exception 'A destination is only valid for reassignment';
+  end if;
+
+  perform 1 from public.series where universe_id = p_universe_id for update;
+  select coalesce(array_agg(id order by id), '{}'::uuid[]) into v_series_ids
+    from public.series where universe_id = p_universe_id;
+
+  perform 1 from public.projects
+    where universe_id = p_universe_id or series_id = any(v_series_ids) for update;
+  select coalesce(array_agg(id order by id), '{}'::uuid[]) into v_project_ids
+    from public.projects
+    where universe_id = p_universe_id or series_id = any(v_series_ids);
+
+  select coalesce(array_agg(id order by id), '{}'::uuid[]) into v_expected_series_ids
+    from unnest(p_series_ids) as id;
+  select coalesce(array_agg(id order by id), '{}'::uuid[]) into v_expected_project_ids
+    from unnest(p_project_ids) as id;
+  if v_series_ids <> v_expected_series_ids or v_project_ids <> v_expected_project_ids then
+    raise exception 'Universe contents changed. Cancel and review them again before continuing';
+  end if;
+
+  if p_action = 'archive' then
+    update public.projects set archived_at = v_archived_at where id = any(v_project_ids);
+    get diagnostics v_affected = row_count;
+    if v_affected <> cardinality(v_project_ids) then
+      raise exception 'Could not archive all projects';
+    end if;
+    update public.series set archived_at = v_archived_at where id = any(v_series_ids);
+    get diagnostics v_affected = row_count;
+    if v_affected <> cardinality(v_series_ids) then
+      raise exception 'Could not archive all series';
+    end if;
+    update public.universes set archived_at = v_archived_at where id = p_universe_id;
+    get diagnostics v_affected = row_count;
+    if v_affected <> 1 then
+      raise exception 'Could not archive universe';
+    end if;
+    return;
+  end if;
+
+  if p_action = 'delete' then
+    delete from public.story_relationships
+      where source_series_id = any(v_series_ids)
+         or related_series_id = any(v_series_ids)
+         or source_project_id = any(v_project_ids)
+         or related_project_id = any(v_project_ids);
+    delete from public.projects where id = any(v_project_ids);
+    get diagnostics v_affected = row_count;
+    if v_affected <> cardinality(v_project_ids) then
+      raise exception 'Could not delete all projects';
+    end if;
+    delete from public.series where id = any(v_series_ids);
+    get diagnostics v_affected = row_count;
+    if v_affected <> cardinality(v_series_ids) then
+      raise exception 'Could not delete all series';
+    end if;
+  else
+    if p_action = 'reassign' then
+      v_expected := cardinality(v_project_ids);
+      update public.projects set universe_id = p_target_id where id = any(v_project_ids);
+    else
+      select count(*) into v_expected from public.projects where universe_id = p_universe_id;
+      update public.projects set universe_id = null where universe_id = p_universe_id;
+    end if;
+    get diagnostics v_affected = row_count;
+    if v_affected <> v_expected then
+      raise exception 'Could not update all projects';
+    end if;
+    update public.series
+      set universe_id = case when p_action = 'reassign' then p_target_id else null end
+      where id = any(v_series_ids);
+    get diagnostics v_affected = row_count;
+    if v_affected <> cardinality(v_series_ids) then
+      raise exception 'Could not update all series';
+    end if;
+  end if;
+
+  delete from public.universes where id = p_universe_id;
+  get diagnostics v_affected = row_count;
+  if v_affected <> 1 then
+    raise exception 'Could not delete universe';
+  end if;
+end;
+$$;
+
+revoke all on function public.remove_universe_with_contents(uuid, text, uuid[], uuid[], uuid) from public, anon;
+grant execute on function public.remove_universe_with_contents(uuid, text, uuid[], uuid[], uuid) to authenticated;
