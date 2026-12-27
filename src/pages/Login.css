@@ -27,7 +27,8 @@
   height: 80%;
   width: 100%;
   max-width: 22rem;
-  max-height: 40rem;
+  max-height: 30rem;
+  min-height: 24rem;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -136,7 +137,7 @@
 
 .corner-plant {
   position: absolute;
-  width: 40%;
+  width: 30%;
   filter: drop-shadow(10px 10px 10px var(--accent-text));
   z-index: 1;
 }
@@ -148,22 +149,46 @@
 }
 
 .top-right {
-  width: 45%;
+  width: 30%;
   top: -15%;
   right: -10%;
   rotate: 230deg;
 }
 
 .bottom-left {
-  width: 38%;
+  width: 30%;
   bottom: -5%;
   left: -4%;
   rotate: -10deg;
 }
 
 .bottom-right {
-  width: 38.5%;
+  width: 30%;
   bottom: -6%;
   right: -7%;
   transform: scaleX(-1) rotate(10deg);
+}
+
+.login-wrap--portrait .corner-plant {
+  width: 38%;
+}
+
+.login-wrap--portrait .corner-plant.top-left {
+  top: -3%;
+  left: -5%;
+}
+
+.login-wrap--portrait .corner-plant.top-right {
+  top: -3%;
+  right: -8%;
+}
+
+.login-wrap--portrait .corner-plant.bottom-left {
+  bottom: -2%;
+  left: -4%;
+}
+
+.login-wrap--portrait .corner-plant.bottom-right {
+  bottom: -1.5%;
+  right: -4.5%;
 }

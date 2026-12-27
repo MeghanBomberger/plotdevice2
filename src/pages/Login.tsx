@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react"
+import { useEffect, useState, type FormEvent } from "react"
 import { Navigate, useNavigate } from "react-router-dom"
 import { signIn } from "../api/auth"
 import { useAuth } from "../context/AuthContext"
@@ -16,6 +16,19 @@ export default function Login() {
   const [password, setPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
+  const [portraitWindow, setPortraitWindow] = useState(
+    () => window.outerHeight > window.outerWidth,
+  )
+
+  useEffect(() => {
+    function updateWindowOrientation() {
+      setPortraitWindow(window.outerHeight > window.outerWidth)
+    }
+
+    window.addEventListener("resize", updateWindowOrientation)
+    updateWindowOrientation()
+    return () => window.removeEventListener("resize", updateWindowOrientation)
+  }, [])
 
   if (!loading && session && !submitting) return <Navigate to="/" replace />
 
@@ -331,7 +344,7 @@ export default function Login() {
   }
 
   return (
-    <main className="login-wrap">
+    <main className={portraitWindow ? "login-wrap login-wrap--portrait" : "login-wrap"}>
 
       <img
         className="corner-plant top-left"
