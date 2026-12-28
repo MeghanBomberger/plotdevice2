@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type MouseEvent, type ReactNode } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type MouseEvent, type ReactNode } from "react"
 import { Link, type LinkProps } from "react-router-dom"
 import "./ThemeButton.css"
 
@@ -50,6 +50,11 @@ function buttonClass(variant: ThemeButtonStyle, className: string | undefined, p
 
 function ThemeActionButton({ variant = "secondary", className, type = "button", onAction, children, ...props }: ActionProps) {
   const { pressed, run } = usePressedAction()
+  const actionRef = useRef(onAction)
+
+  useLayoutEffect(() => {
+    actionRef.current = onAction
+  }, [onAction])
 
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     if (event.defaultPrevented) return
@@ -61,7 +66,7 @@ function ThemeActionButton({ variant = "secondary", className, type = "button", 
       if (type === "submit") {
         if (form && button.form === form) form.requestSubmit(button)
       } else {
-        onAction?.()
+        actionRef.current?.()
       }
     })
   }
