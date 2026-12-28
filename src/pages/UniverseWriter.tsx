@@ -9,6 +9,7 @@ import {
   type UniverseRemovalAction,
 } from "../api/universes"
 import type { UniverseWithSeries } from "../types"
+import deadArtwork from "../assets/dead.png"
 import "./UniverseWriter.css"
 
 function errorMessage(error: unknown, fallback: string) {
@@ -237,58 +238,63 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
       {deleteData && (
         <dialog ref={dialogRef} className="universe-writer-dialog" aria-labelledby="delete-universe-title"
           onCancel={event => { event.preventDefault(); closeDelete() }}>
-          <h2 id="delete-universe-title">Delete {deleteData.name}?</h2>
-          {hasContents ? (
-            <>
-              <p>This universe contains {deleteData.series.length} series and {projects.length} projects:</p>
-              <ul>
-                {deleteData.series.map(series => <li key={`series-${series.id}`}>Series: {series.name}</li>)}
-                {projects.map(project => <li key={`project-${project.id}`}>Project: {project.name}{crossLinkedIds.has(project.id) ? " (also linked directly to another universe)" : ""}</li>)}
-              </ul>
-              <fieldset disabled={submitting}>
-                <legend>What should happen to its contents?</legend>
-                <label><input type="radio" name="universe-removal" checked={action === "delete"} onChange={() => chooseAction("delete")} /> Delete the universe and its contents</label>
-                <label><input type="radio" name="universe-removal" checked={action === "detach"} onChange={() => chooseAction("detach")} /> Delete the universe and keep its contents</label>
-                <label><input type="radio" name="universe-removal" checked={action === "reassign"} onChange={() => chooseAction("reassign")} /> Move its contents to another universe, then delete it</label>
-                <label><input type="radio" name="universe-removal" checked={action === "archive"} onChange={() => chooseAction("archive")} /> Archive the universe and its contents</label>
-              </fieldset>
-              {action === "delete" && <p>Deleting projects may also delete their associated data. This cannot be undone.</p>}
-              {needsCrossLinkedChoice && (
-                <fieldset disabled={submitting}>
-                  <legend>What should happen to projects also linked directly to another universe?</legend>
-                  <label>
-                    <input type="radio" name="cross-linked-projects" checked={includeCrossLinked === false} onChange={() => setIncludeCrossLinked(false)} />
-                    {action === "delete" ? "Keep them and detach them from the deleted series" : "Keep their current archive status"}
-                  </label>
-                  <label>
-                    <input type="radio" name="cross-linked-projects" checked={includeCrossLinked === true} onChange={() => setIncludeCrossLinked(true)} />
-                    {action === "delete" ? "Delete them too" : "Archive them too"}
-                  </label>
-                </fieldset>
-              )}
-              {action === "reassign" && (
+          <div className="universe-writer-dialog-layout">
+            <h2 id="delete-universe-title">Delete {deleteData.name}?</h2>
+            <img className="universe-writer-dialog-art" src={deadArtwork} alt="A melted ice cream scoop with a halo beside its fallen cone." />
+            <div className="universe-writer-dialog-content">
+              {hasContents ? (
                 <>
-                  <p>Projects linked directly to another universe keep that link; projects without a direct universe link remain unlinked.</p>
-                  <label className="universe-writer-target">
-                    Destination universe
-                    <select value={targetId} onChange={event => setTargetId(event.target.value)} disabled={submitting}>
-                      <option value="">Select a universe</option>
-                      {targets.map(target => <option value={target.id} key={target.id}>{target.name}</option>)}
-                    </select>
-                    {targets.length === 0 && <span>No other active universes are available.</span>}
-                  </label>
+                  <p>This universe contains {deleteData.series.length} series and {projects.length} projects:</p>
+                  <ul>
+                    {deleteData.series.map(series => <li key={`series-${series.id}`}>Series: {series.name}</li>)}
+                    {projects.map(project => <li key={`project-${project.id}`}>Project: {project.name}{crossLinkedIds.has(project.id) ? " (also linked directly to another universe)" : ""}</li>)}
+                  </ul>
+                  <fieldset disabled={submitting}>
+                    <legend>What should happen to its contents?</legend>
+                    <label><input type="radio" name="universe-removal" checked={action === "delete"} onChange={() => chooseAction("delete")} /> Delete the universe and its contents</label>
+                    <label><input type="radio" name="universe-removal" checked={action === "detach"} onChange={() => chooseAction("detach")} /> Delete the universe and keep its contents</label>
+                    <label><input type="radio" name="universe-removal" checked={action === "reassign"} onChange={() => chooseAction("reassign")} /> Move its contents to another universe, then delete it</label>
+                    <label><input type="radio" name="universe-removal" checked={action === "archive"} onChange={() => chooseAction("archive")} /> Archive the universe and its contents</label>
+                  </fieldset>
+                  {action === "delete" && <p>Deleting projects may also delete their associated data. This cannot be undone.</p>}
+                  {needsCrossLinkedChoice && (
+                    <fieldset disabled={submitting}>
+                      <legend>What should happen to projects also linked directly to another universe?</legend>
+                      <label>
+                        <input type="radio" name="cross-linked-projects" checked={includeCrossLinked === false} onChange={() => setIncludeCrossLinked(false)} />
+                        {action === "delete" ? "Keep them and detach them from the deleted series" : "Keep their current archive status"}
+                      </label>
+                      <label>
+                        <input type="radio" name="cross-linked-projects" checked={includeCrossLinked === true} onChange={() => setIncludeCrossLinked(true)} />
+                        {action === "delete" ? "Delete them too" : "Archive them too"}
+                      </label>
+                    </fieldset>
+                  )}
+                  {action === "reassign" && (
+                    <>
+                      <p>Projects linked directly to another universe keep that link; projects without a direct universe link remain unlinked.</p>
+                      <label className="universe-writer-target">
+                        Destination universe
+                        <select value={targetId} onChange={event => setTargetId(event.target.value)} disabled={submitting}>
+                          <option value="">Select a universe</option>
+                          {targets.map(target => <option value={target.id} key={target.id}>{target.name}</option>)}
+                        </select>
+                        {targets.length === 0 && <span>No other active universes are available.</span>}
+                      </label>
+                    </>
+                  )}
                 </>
-              )}
-            </>
-          ) : <p>This cannot be undone.</p>}
-          {deleteError && <p className="universe-writer-error" role="alert">{deleteError}</p>}
-          <div className="universe-writer-actions">
-            <button type="button" onClick={closeDelete} disabled={submitting}>Cancel</button>
-            <button className="universe-writer-delete" type="button" onClick={() => void confirmDelete()}
-              disabled={submitting || (hasContents && (!action || (action === "reassign" && !targetId))) ||
-                (needsCrossLinkedChoice && includeCrossLinked === null)}>
-              {submitting ? "Please wait…" : action === "archive" ? "Archive" : "Confirm delete"}
-            </button>
+              ) : <p>This cannot be undone.</p>}
+              {deleteError && <p className="universe-writer-error" role="alert">{deleteError}</p>}
+              <div className="universe-writer-actions">
+                <button type="button" onClick={closeDelete} disabled={submitting}>Cancel</button>
+                <button className="universe-writer-delete" type="button" onClick={() => void confirmDelete()}
+                  disabled={submitting || (hasContents && (!action || (action === "reassign" && !targetId))) ||
+                    (needsCrossLinkedChoice && includeCrossLinked === null)}>
+                  {submitting ? "Please wait…" : action === "archive" ? "Archive" : "Confirm delete"}
+                </button>
+              </div>
+            </div>
           </div>
         </dialog>
       )}

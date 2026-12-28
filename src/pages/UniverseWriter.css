@@ -104,24 +104,82 @@
 }
 
 .universe-writer-dialog {
+  width: min(36rem, calc(100vw - 2rem));
   max-width: min(36rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
   padding: 1.5rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--accent-alt);
   border-radius: 0.75rem;
-  background: var(--bg-content);
+  background: linear-gradient(145deg, var(--ocean-7), var(--ocean-8));
   color: var(--text-body);
   font-family: var(--font-body);
+  text-align: center;
+  overflow-y: auto;
+  box-shadow: 0 1.25rem 3.5rem rgb(49 18 68 / 0.55);
 }
 
 .universe-writer-dialog::backdrop {
-  background: var(--shadow-color);
+  background: rgb(10 8 24 / 0.72);
+  backdrop-filter: blur(3px);
 }
 
 .universe-writer-dialog h2 {
   margin-top: 0;
+  margin-bottom: 0.75rem;
+  grid-area: title;
+  align-self: end;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.universe-writer-dialog-layout {
+  display: grid;
+  grid-template-columns: 10.5rem 18rem;
+  grid-template-areas:
+    "art title"
+    "art content";
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+.universe-writer-dialog-art {
+  grid-area: art;
+  width: 12rem;
+  height: auto;
+  align-self: center;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 0.75rem 1.25rem rgb(49 18 68 / 0.35));
+}
+
+.universe-writer-dialog-content {
+  grid-area: content;
+  align-self: start;
+  min-width: 0;
+  text-align: center;
+}
+
+.universe-writer-dialog-content p {
+  margin-top: 0;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.universe-writer-dialog-content > .universe-writer-actions {
+  justify-content: center;
+}
+
+.universe-writer-dialog p,
+.universe-writer-dialog ul {
+  margin-inline: auto;
+}
+
+.universe-writer-dialog ul {
+  max-width: 28rem;
+  padding-left: 1.25rem;
+  text-align: left;
 }
 
 .universe-writer-dialog fieldset {
@@ -130,6 +188,16 @@
   gap: 0.5rem;
   margin: 1rem 0;
   border: 1px solid var(--border);
+  text-align: left;
+}
+
+.universe-writer-dialog legend {
+  padding: 0 0.5rem;
+  color: var(--chip-text);
+  font-family: var(--font-cursive);
+  font-size: 1.35rem;
+  line-height: 1.1;
+  text-align: center;
 }
 
 .universe-writer-dialog fieldset label {
@@ -138,10 +206,36 @@
   gap: 0.5rem;
 }
 
+.universe-writer-dialog > .universe-writer-actions {
+  justify-content: center;
+}
+
 .universe-writer-target {
   margin: 1rem 0;
 }
 
 .universe-writer-target span {
   font: 0.9rem/1.5 var(--font-body);
+}
+
+@media (max-width: 34rem) {
+  .universe-writer-dialog-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "art"
+      "content";
+  }
+
+  .universe-writer-dialog h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .universe-writer-dialog-art {
+    width: 10rem;
+    max-width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    margin: 0 auto;
+  }
 }

@@ -24,6 +24,7 @@ type LastWorkedItem = {
   kind: string
   name: string
   updatedAt: string
+  updatedAtMs: number
   icon?: string
 }
 
@@ -111,11 +112,16 @@ export default function LastWorked() {
               typeof row.updated_at !== "string" || !row.updated_at) {
             throw new Error(`Invalid recent item from ${source.table}`)
           }
+          const updatedAtMs = Date.parse(row.updated_at)
+          if (!Number.isFinite(updatedAtMs)) {
+            throw new Error(`Invalid recent item timestamp from ${source.table}`)
+          }
           return {
             id: `${kind}-${String(row.id)}`,
             kind,
             name: displayName(kind, row),
             updatedAt: row.updated_at,
+            updatedAtMs,
             icon: icons[kind],
           }
         })
@@ -133,9 +139,8 @@ export default function LastWorked() {
     return () => { active = false }
   }, [])
 
-  const recentItems = items
-    .filter(item => item.updatedAt)
-    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+  const recentItems = [...items]
+    .sort((a, b) => b.updatedAtMs - a.updatedAtMs)
     .slice(0, 3)
 
   if (recentItems.length === 0 && failedSources.length === 0) return null

@@ -60,4 +60,7 @@
   --accent-alt-text: #ffffff;
 
   --shadow-color: rgb(0 0 0 / 0.45);
+  --scrollbar-track: var(--bg-content);
+  --scrollbar-thumb: var(--ocean-3);
+  --scrollbar-thumb-hover: var(--ocean-1);
 }
