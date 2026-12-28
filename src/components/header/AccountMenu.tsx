@@ -47,7 +47,7 @@ export default function AccountMenu() {
           tabIndex={menuOpen ? 0 : -1}
           onClick={() => void handleSignOut()}
         >
-          Sign out
+          Sign Out
         </button>
       </div>
     </div>

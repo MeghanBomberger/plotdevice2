@@ -427,7 +427,7 @@ export default function Login() {
           type="submit"
           disabled={submitting}
         >
-          {submitting ? "Signing in…" : "Sign in"}
+          {submitting ? "Signing In…" : "Sign In"}
         </button>
       </form>
 

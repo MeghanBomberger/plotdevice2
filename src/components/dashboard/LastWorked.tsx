@@ -171,7 +171,7 @@ export default function LastWorked() {
             </>
           )
           return item.kind === "universe" ? (
-            <Link className="last-worked-item" to={`/writer/universe/${item.id.slice("universe-".length)}`} key={item.id}>
+            <Link className="last-worked-item" to={`/writer/universe/${item.id.slice("universe-".length)}`} state={{ returnTo: "/" }} key={item.id}>
               {content}
             </Link>
           ) : (

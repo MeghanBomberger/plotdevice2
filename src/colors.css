@@ -58,6 +58,7 @@
   --accent-alt: #8313b5;
   --accent-alt-hover: #9a0e86;
   --accent-alt-text: #ffffff;
+  --accent-alt-heading: color-mix(in srgb, var(--accent-alt) 30%, var(--text-primary));
 
   --shadow-color: rgb(0 0 0 / 0.45);
   --scrollbar-track: var(--bg-content);

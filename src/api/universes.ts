@@ -61,10 +61,10 @@ export async function getUniverseById(id: string) {
     .from("universes")
     .select("*, series!series_universe_id_fkey(*, projects!projects_series_id_fkey(*)), projects!projects_universe_id_fkey(*)")
     .eq("id", id)
-    .single()
+    .maybeSingle()
 
   if (error) throw error
-  return data as UniverseWithSeries
+  return data as UniverseWithSeries | null
 }
 
 // ── Update ────────────────────────────────────────────────────────────────────

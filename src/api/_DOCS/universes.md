@@ -18,7 +18,7 @@ A shared fictional world that can contain multiple series.
 |---|---|
 | `createUniverse(input)` | Insert a new universe. Returns the created row. |
 | `getUniverses()` | Fetch all universes with their series, ordered by name ascending. |
-| `getUniverseById(id)` | Fetch a single universe with its series by id. |
+| `getUniverseById(id)` | Fetch a universe with its series by id, or return `null` if it is not found or accessible. |
 | `updateUniverse(id, input)` | Update a single universe by id. Returns the updated row. |
 | `updateManyUniverses(ids, input)` | Apply the same update to multiple universes by id array. Returns updated rows. |
 | `deleteUniverse(id)` | Delete a single universe by id. |
@@ -38,6 +38,10 @@ without a direct universe link and projects directly linked elsewhere retain
 those links. When deleting or archiving, the author chooses whether to include
 cross-linked projects. Preserving them during deletion detaches them from the
 deleted series; preserving them during archiving leaves their series links intact.
+
+After removal, the writer returns to the dashboard or library. Links from the
+library should pass router state `{ returnTo: "/library" }`. Direct links default
+to the dashboard; newly created universes return to the writing desk.
 
 The transactional function is supplied in
 [`supabase/sql/remove_universe_with_contents.sql`](../../../supabase/sql/remove_universe_with_contents.sql).

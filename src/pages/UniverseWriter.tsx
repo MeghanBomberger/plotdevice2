@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react"
-import { useNavigate, useParams } from "react-router-dom"
+import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react"
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom"
 import {
   createUniverse,
   getUniverseById,
@@ -10,6 +10,7 @@ import {
 } from "../api/universes"
 import type { UniverseWithSeries } from "../types"
 import deadArtwork from "../assets/dead.png"
+import graveArtwork from "../assets/grave.png"
 import "./UniverseWriter.css"
 
 function errorMessage(error: unknown, fallback: string) {
@@ -43,12 +44,20 @@ export default function UniverseWriter() {
 
 function UniverseWriterForm({ id }: { id: string | undefined }) {
   const navigate = useNavigate()
+  const location = useLocation()
+  const locationState: unknown = location.state
+  const returnTo = typeof locationState === "object" && locationState !== null &&
+    "returnTo" in locationState &&
+    (locationState.returnTo === "/library" || locationState.returnTo === "/writing-desk")
+    ? locationState.returnTo : "/"
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const dashboardNavigation = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [name, setName] = useState("")
   const [savedName, setSavedName] = useState("")
   const [description, setDescription] = useState("")
   const [loading, setLoading] = useState(Boolean(id))
   const [loadError, setLoadError] = useState(false)
+  const [notFound, setNotFound] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
@@ -57,12 +66,18 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
   const [action, setAction] = useState<UniverseRemovalAction | "">("")
   const [includeCrossLinked, setIncludeCrossLinked] = useState<boolean | null>(null)
   const [targetId, setTargetId] = useState("")
-  const [deleteError, setDeleteError] = useState<string | null>(null)
+  const [deleteError, setDeleteError] = useState<{ message: string; details: string } | null>(null)
+  const [returningToDashboard, setReturningToDashboard] = useState(false)
+
+  useEffect(() => () => {
+    if (dashboardNavigation.current !== null) clearTimeout(dashboardNavigation.current)
+  }, [])
 
   useEffect(() => {
     let active = true
     setError(null)
     setLoadError(false)
+    setNotFound(false)
     setNotice(null)
     setName("")
     setSavedName("")
@@ -76,6 +91,10 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
     getUniverseById(id)
       .then(universe => {
         if (!active) return
+        if (!universe) {
+          setNotFound(true)
+          return
+        }
         setName(universe.name)
         setSavedName(universe.name)
         setDescription(universe.description ?? "")
@@ -114,7 +133,7 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
         setNotice("Universe saved.")
       } else {
         const created = await createUniverse(input)
-        navigate(`/writer/universe/${created.id}`, { replace: true })
+        navigate(`/writer/universe/${created.id}`, { replace: true, state: { returnTo: "/writing-desk" } })
       }
     } catch (error) {
       setError(errorMessage(error, "Could not save this universe."))
@@ -127,7 +146,7 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
     setError(null)
     setNotice(null)
     if (id) {
-      navigate("/writer/universe")
+      navigate("/writer/universe", { state: { returnTo } })
     } else {
       setName("")
       setDescription("")
@@ -140,6 +159,10 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
     setError(null)
     try {
       const [universe, allUniverses] = await Promise.all([getUniverseById(id), getUniverses()])
+      if (!universe) {
+        setNotFound(true)
+        return
+      }
       setAction("")
       setIncludeCrossLinked(null)
       setTargetId("")
@@ -184,9 +207,14 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
         selectedAction === "reassign" ? targetId : null,
       )
       dialogRef.current?.close()
-      navigate("/writing-desk", { replace: true })
+      navigate(returnTo, { replace: true })
     } catch (error) {
-      setDeleteError(errorMessage(error, "Could not update this universe."))
+      setDeleteError({
+        message: selectedAction === "archive"
+          ? "We couldn't archive this universe. Please try again."
+          : "We couldn't delete this universe. Please try again.",
+        details: errorMessage(error, "No technical details were provided."),
+      })
     } finally {
       setSubmitting(false)
     }
@@ -203,11 +231,34 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
     setIncludeCrossLinked(null)
   }
 
+  function goToDashboard(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (dashboardNavigation.current !== null) return
+    setReturningToDashboard(true)
+    dashboardNavigation.current = setTimeout(() => {
+      dashboardNavigation.current = null
+      setReturningToDashboard(false)
+      navigate("/")
+    }, 200)
+  }
+
   return (
-    <div className="universe-writer">
-      <h1>{id ? `Edit ${savedName || "Universe"}` : "Create Universe"}</h1>
+    <div className={notFound ? "universe-writer universe-writer--not-found" : "universe-writer"}>
+      {!notFound && <h1>{id ? `Edit ${savedName || "Universe"}` : "Create Universe"}</h1>}
       {loading ? (
         <p>Loading universe…</p>
+      ) : notFound ? (
+        <section className="universe-writer-not-found" aria-labelledby="universe-not-found-title">
+          <h1 id="universe-not-found-title">Universe Not Found</h1>
+          <img src={graveArtwork} alt="A gravestone with a skull, crossed bones, and the letters RIP." />
+          <div className="universe-writer-not-found-copy">
+            <p>This universe seems to have fallen into a plot hole. It may have been deleted, or you may no longer have access to it.</p>
+            <Link to="/" className={returningToDashboard ? "is-pressed" : undefined} onClick={goToDashboard}>
+              Back to Dashboard
+            </Link>
+          </div>
+        </section>
       ) : loadError ? (
         <p className="universe-writer-error" role="alert">{error}</p>
       ) : (
@@ -225,7 +276,7 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
           <div className="universe-writer-actions">
             <button type="button" onClick={clearForm} disabled={submitting}>Clear</button>
             <button className="universe-writer-primary" type="submit" disabled={submitting || !name.trim()}>
-              {submitting ? "Please wait…" : id ? "Save Universe" : "Create Universe"}
+              {submitting ? "Please Wait…" : id ? "Save Universe" : "Create Universe"}
             </button>
           </div>
           {id && (
@@ -285,13 +336,21 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
                   )}
                 </>
               ) : <p>This cannot be undone.</p>}
-              {deleteError && <p className="universe-writer-error" role="alert">{deleteError}</p>}
+              {deleteError && (
+                <div className="universe-writer-dialog-error">
+                  <p className="universe-writer-error" role="alert">{deleteError.message}</p>
+                  <details>
+                    <summary>Technical details</summary>
+                    <p>{deleteError.details}</p>
+                  </details>
+                </div>
+              )}
               <div className="universe-writer-actions">
                 <button type="button" onClick={closeDelete} disabled={submitting}>Cancel</button>
                 <button className="universe-writer-delete" type="button" onClick={() => void confirmDelete()}
                   disabled={submitting || (hasContents && (!action || (action === "reassign" && !targetId))) ||
                     (needsCrossLinkedChoice && includeCrossLinked === null)}>
-                  {submitting ? "Please wait…" : action === "archive" ? "Archive" : "Confirm delete"}
+                  {submitting ? "Please Wait…" : action === "archive" ? "Archive" : "Confirm Delete"}
                 </button>
               </div>
             </div>

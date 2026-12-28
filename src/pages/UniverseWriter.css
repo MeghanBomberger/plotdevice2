@@ -49,7 +49,7 @@
   resize: vertical;
 }
 
-.universe-writer :is(input, textarea, select, button):focus-visible {
+.universe-writer :is(input, textarea, select, button, a):focus-visible {
   outline: 2px solid var(--chip-text);
   outline-offset: 2px;
 }
@@ -101,6 +101,78 @@
 
 .universe-writer-error {
   color: var(--danger);
+}
+
+.universe-writer--not-found {
+  max-width: 34rem;
+}
+
+.universe-writer-not-found {
+  display: grid;
+  grid-template-columns: minmax(0, 12.6fr) minmax(0, 20fr);
+  grid-template-areas:
+    "art title"
+    "art copy";
+  align-items: center;
+  gap: 0.5rem 1rem;
+  text-align: center;
+}
+
+.universe-writer-not-found h1,
+.universe-writer-not-found p {
+  margin: 0;
+}
+
+.universe-writer-not-found h1 {
+  grid-area: title;
+  align-self: end;
+  color: var(--accent-alt-heading);
+  font-family: var(--font-cursive-soft);
+  font-size: clamp(2.5rem, 5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-shadow: 0 0.2rem 0.35rem var(--shadow-color);
+  transform: rotate(2deg);
+}
+
+.universe-writer-not-found img {
+  grid-area: art;
+  justify-self: center;
+  width: min(100%, 12.6rem, 45.5vh);
+  height: auto;
+  aspect-ratio: 0.7;
+  object-fit: cover;
+  filter: drop-shadow(0.3rem 0.5rem 0.35rem var(--shadow-color));
+  transform: rotate(-3deg);
+}
+
+.universe-writer-not-found-copy {
+  grid-area: copy;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.universe-writer-not-found a {
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--accent-alt);
+  border-radius: 9999px;
+  background: var(--accent-alt);
+  color: var(--accent-alt-text);
+  font: 600 1.25rem/1.2 var(--font-hand);
+  text-decoration: none;
+  box-shadow: 0 0.3rem 0.5rem var(--shadow-color);
+}
+
+.universe-writer-not-found a:hover {
+  filter: brightness(1.15);
+}
+
+.universe-writer-not-found a:active,
+.universe-writer-not-found a.is-pressed {
+  box-shadow: 0 0.1rem 0.2rem var(--shadow-color);
 }
 
 .universe-writer-dialog {
@@ -171,6 +243,30 @@
   justify-content: center;
 }
 
+.universe-writer-dialog-error {
+  margin-bottom: 1rem;
+}
+
+.universe-writer-dialog-error p {
+  margin-bottom: 0.5rem;
+}
+
+.universe-writer-dialog-error details {
+  font-size: 0.875rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.universe-writer-dialog-error summary {
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: center;
+}
+
+.universe-writer-dialog-error details p {
+  margin-top: 0.5rem;
+}
+
 .universe-writer-dialog p,
 .universe-writer-dialog ul {
   margin-inline: auto;
@@ -219,6 +315,19 @@
 }
 
 @media (max-width: 34rem) {
+  .universe-writer-not-found {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "art"
+      "copy";
+  }
+
+  .universe-writer-not-found img {
+    width: min(14rem, 60vw, 30vh);
+    aspect-ratio: 1.15;
+  }
+
   .universe-writer-dialog-layout {
     grid-template-columns: 1fr;
     grid-template-areas:
