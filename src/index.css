@@ -23,6 +23,43 @@
   box-sizing: border-box;
 }
 
+/* Preserve the original framing of trimmed artwork within icon slots. */
+.artwork-icon {
+  padding:
+    calc(var(--art-base-padding, 0px) + var(--art-size) * var(--art-top, 0) / 512)
+    calc(var(--art-base-padding, 0px) + var(--art-size) * var(--art-right, 0) / 512)
+    calc(var(--art-base-padding, 0px) + var(--art-size) * var(--art-bottom, 0) / 512)
+    calc(var(--art-base-padding, 0px) + var(--art-size) * var(--art-left, 0) / 512);
+}
+
+.artwork-icon[data-artwork="series"] {
+  --art-top: 24; --art-right: 6; --art-bottom: 24; --art-left: 6;
+}
+
+.artwork-icon[data-artwork="project"] {
+  --art-top: 61; --art-right: 6; --art-bottom: 61; --art-left: 6;
+}
+
+.artwork-icon[data-artwork="location"] {
+  --art-right: 10; --art-left: 10;
+}
+
+.artwork-icon[data-artwork="note"] {
+  --art-top: 10; --art-right: 42; --art-bottom: 10; --art-left: 39;
+}
+
+.artwork-icon[data-artwork="image"] {
+  --art-top: 50; --art-bottom: 50;
+}
+
+.artwork-icon[data-artwork="weather"] {
+  --art-top: 38; --art-bottom: 38;
+}
+
+.artwork-icon[data-artwork="panel_entry"] {
+  --art-top: 8; --art-right: 64; --art-bottom: 8; --art-left: 64;
+}
+
 /* Keep scrollbars consistent across the app and browser engines. */
 * {
   scrollbar-width: thin;

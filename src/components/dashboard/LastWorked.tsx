@@ -158,7 +158,7 @@ export default function LastWorked() {
           const content = (
             <>
               {item.icon ? (
-                <img className="last-worked-cover" src={item.icon} alt={item.kind === "universe" ? "A star-filled purple sky with planets." : ""} />
+                <img className="last-worked-cover artwork-icon" data-artwork={item.kind} src={item.icon} alt={item.kind === "universe" ? "A star-filled purple sky with planets." : ""} />
               ) : (
                 <span className="last-worked-cover last-worked-cover--missing" aria-hidden="true" />
               )}

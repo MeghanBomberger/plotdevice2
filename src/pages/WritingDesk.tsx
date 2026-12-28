@@ -21,7 +21,7 @@ export default function WritingDesk() {
                 aria-label={label}
                 aria-describedby={`${group.id}-icon-${index}`}
               >
-                <img id={`${group.id}-icon-${index}`} src={icon} alt={description} />
+                <img className="artwork-icon" data-artwork={path} id={`${group.id}-icon-${index}`} src={icon} alt={description} />
                 <span>{label}</span>
               </Link>
             ))}

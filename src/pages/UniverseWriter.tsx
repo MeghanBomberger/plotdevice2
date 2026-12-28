@@ -22,6 +22,11 @@ function errorMessage(error: unknown, fallback: string) {
   return fallback
 }
 
+function isValidUniverseId(id: string) {
+  const unwrapped = id.startsWith("{") && id.endsWith("}") ? id.slice(1, -1) : id
+  return /^(?:[0-9a-f]{4}-?){7}[0-9a-f]{4}$/i.test(unwrapped)
+}
+
 function containedProjects(universe: UniverseWithSeries) {
   const projects = [
     ...(universe.projects ?? []),
@@ -85,6 +90,11 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
     setDescription("")
     if (!id) {
       setLoading(false)
+      return () => { active = false }
+    }
+    if (!isValidUniverseId(id)) {
+      setLoading(false)
+      setNotFound(true)
       return () => { active = false }
     }
 
@@ -245,7 +255,9 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
       ) : notFound ? (
         <section className="universe-writer-not-found" aria-labelledby="universe-not-found-title">
           <h1 id="universe-not-found-title">Universe Not Found</h1>
-          <img src={graveArtwork} alt="A gravestone with a skull, crossed bones, and the letters RIP." />
+          <div className="universe-writer-not-found-art">
+            <img src={graveArtwork} alt="A gravestone with a skull, crossed bones, and the letters RIP." />
+          </div>
           <div className="universe-writer-not-found-copy">
             <p>This universe seems to have fallen into a plot hole. It may have been deleted, or you may no longer have access to it.</p>
             <ThemeButton to="/" variant="primary">
@@ -285,7 +297,9 @@ function UniverseWriterForm({ id }: { id: string | undefined }) {
           onCancel={event => { event.preventDefault(); closeDelete() }}>
           <div className="universe-writer-dialog-layout">
             <h2 id="delete-universe-title">Delete {deleteData.name}?</h2>
-            <img className="universe-writer-dialog-art" src={deadArtwork} alt="A melted ice cream scoop with a halo beside its fallen cone." />
+            <div className="universe-writer-dialog-art">
+              <img src={deadArtwork} alt="A melted ice cream scoop with a halo beside its fallen cone." />
+            </div>
             <div className="universe-writer-dialog-content">
               {hasContents ? (
                 <>

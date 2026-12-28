@@ -65,6 +65,7 @@
 }
 
 .writing-desk-choice img {
+  --art-size: 4rem;
   width: 4rem;
   height: 4rem;
   object-fit: contain;

@@ -46,6 +46,7 @@ a.last-worked-item:focus-visible {
 }
 
 .last-worked-cover {
+  --art-size: 2.75rem;
   width: 2.75rem;
   height: 2.75rem;
   object-fit: contain;

@@ -43,7 +43,8 @@ export default function Header() {
         <span className={`header-writer-indicator-slot${currentWriter ? " header-writer-indicator-slot--visible" : ""}`}>
           {currentWriter && (
             <img
-              className="header-writer-indicator"
+              className="header-writer-indicator artwork-icon"
+              data-artwork={currentWriter.path}
               src={currentWriter.icon}
               alt={`${currentWriter.label} writer. ${currentWriter.description}`}
             />

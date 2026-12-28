@@ -89,6 +89,7 @@
     "art copy";
   align-items: center;
   gap: 0.5rem 1rem;
+  margin-bottom: 3rem;
   text-align: center;
 }
 
@@ -109,15 +110,22 @@
   transform: rotate(2deg);
 }
 
-.universe-writer-not-found img {
+/* Preserve the original artwork frames after trimming transparent borders. */
+.universe-writer-not-found-art {
   grid-area: art;
   justify-self: center;
   width: min(100%, 12.6rem, 45.5vh);
-  height: auto;
   aspect-ratio: 0.7;
-  object-fit: cover;
-  filter: drop-shadow(0.3rem 0.5rem 0.35rem var(--shadow-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transform: rotate(-3deg);
+}
+
+.universe-writer-not-found-art img {
+  width: calc(100% * 298 / 358.4);
+  height: auto;
+  filter: drop-shadow(0.3rem 0.5rem 0.35rem var(--shadow-color));
 }
 
 .universe-writer-not-found-copy {
@@ -174,9 +182,18 @@
 .universe-writer-dialog-art {
   grid-area: art;
   width: 12rem;
-  height: auto;
+  aspect-ratio: 1;
   align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transform: rotate(-4deg);
+}
+
+.universe-writer-dialog-art img {
+  width: calc(100% * 502 / 512);
+  height: auto;
+  transform: translate(0.1992%, -4.8173%);
   filter: drop-shadow(0 0.75rem 1.25rem rgb(49 18 68 / 0.35));
 }
 
@@ -277,9 +294,13 @@
       "copy";
   }
 
-  .universe-writer-not-found img {
+  .universe-writer-not-found-art {
     width: min(14rem, 60vw, 30vh);
     aspect-ratio: 1.15;
+  }
+
+  .universe-writer-not-found-art img {
+    width: calc(100% * 298 / 512);
   }
 
   .universe-writer-dialog-layout {
@@ -298,7 +319,6 @@
     width: 10rem;
     max-width: 100%;
     aspect-ratio: 3 / 2;
-    object-fit: cover;
     margin: 0 auto;
   }
 }
