@@ -73,6 +73,14 @@ supabase/
   migrations/ # Supabase SQL migrations
 ```
 
+### Themed Buttons
+
+Use `ThemeButton` from `src/components/theme/ThemeButton` for pill-shaped
+actions. Its `primary`, `secondary` (default), and `danger` variants share a
+pressed-shadow effect. Use `onAction` for an action, `type="submit"` for a form,
+or `to` for a navigation link. The action follows the 200ms pressed state;
+modified clicks retain normal browser link behavior.
+
 ---
 
 ## Getting Started

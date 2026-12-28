@@ -1,0 +1,48 @@
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--chip-border);
+  border-radius: 9999px;
+  background: var(--active-bg);
+  color: var(--text-primary);
+  font: 600 1.25rem/1.2 var(--font-hand);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0.3rem 0.5rem var(--shadow-color);
+}
+
+.theme-button--primary {
+  border-color: var(--accent-alt);
+  background: var(--accent-alt);
+  color: var(--accent-alt-text);
+}
+
+.theme-button--danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.theme-button:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.theme-button:focus-visible {
+  outline: 2px solid var(--chip-text);
+  outline-offset: 2px;
+}
+
+.theme-button:disabled {
+  margin-top: 0.15rem;
+  opacity: 0.30;
+  filter: saturate(0.25);
+  box-shadow: 0 0.1rem 0.3rem var(--shadow-color);
+  cursor: not-allowed;
+}
+
+.theme-button:active:not(:disabled),
+.theme-button.is-pressed:not(:disabled) {
+  box-shadow: 0 0.1rem 0.2rem var(--shadow-color);
+}

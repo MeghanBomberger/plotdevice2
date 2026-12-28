@@ -175,7 +175,7 @@ export default function LastWorked() {
               {content}
             </Link>
           ) : (
-            <button className="last-worked-item" type="button" key={item.id}>{content}</button>
+            <div className="last-worked-item" key={item.id}>{content}</div>
           )
         })}
       </div>

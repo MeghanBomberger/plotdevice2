@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react"
 import { Navigate, useNavigate } from "react-router-dom"
 import { signIn } from "../api/auth"
 import { useAuth } from "../context/AuthContext"
+import ThemeButton from "../components/theme/ThemeButton"
 import typewriter from "../assets/typewriter.svg"
 import cornerPlant1 from "../assets/plant-1.png"
 import cornerPlant2 from "../assets/plant-2.png"
@@ -422,13 +423,14 @@ export default function Login() {
           </p>
         )}
 
-        <button
+        <ThemeButton
           className="login-submit"
+          variant="primary"
           type="submit"
           disabled={submitting}
         >
           {submitting ? "Signing In…" : "Sign In"}
-        </button>
+        </ThemeButton>
       </form>
 
     </main>
