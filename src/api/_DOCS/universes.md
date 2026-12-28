@@ -49,6 +49,8 @@ Apply it in the Supabase SQL editor before using the delete dialog. It uses
 the caller's permissions and requires the `archived_at` fields used by the app
 on universes, series, and projects. If a database constraint prevents an
 operation, the entire transaction rolls back.
+Reassignment locks the source and destination universes in ID order to prevent
+deadlocks between opposite-direction reassignments.
 Reapply the script after updating the app: it replaces the previous function
 signature and must be applied before the updated dialog can perform removals.
 

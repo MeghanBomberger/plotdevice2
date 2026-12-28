@@ -112,7 +112,9 @@ modified clicks retain normal browser link behavior.
    VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
    ```
 
-4. Start the development server
+4. After setting up the database schema, apply [`supabase/sql/remove_universe_with_contents.sql`](supabase/sql/remove_universe_with_contents.sql) in the Supabase SQL editor. Universe Writer needs this function to delete, detach, reassign, or archive a universe.
+
+5. Start the development server
 
    ```bash
    npm run dev

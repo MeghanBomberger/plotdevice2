@@ -19,6 +19,9 @@ security invoker
 set search_path = ''
 as $$
 declare
+  v_universe record;
+  v_source_found boolean := false;
+  v_target_available boolean := false;
   v_series_ids uuid[];
   v_project_ids uuid[];
   v_cross_linked_project_ids uuid[];
@@ -40,8 +43,22 @@ begin
     raise exception 'The universe contents must be reviewed before continuing';
   end if;
 
-  perform 1 from public.universes where id = p_universe_id for update;
-  if not found then
+  for v_universe in
+    select id, archived_at
+      from public.universes
+      where id = p_universe_id or (p_action = 'reassign' and id = p_target_id)
+      order by id
+      for update
+  loop
+    if v_universe.id = p_universe_id then
+      v_source_found := true;
+    end if;
+    if v_universe.id = p_target_id and v_universe.archived_at is null then
+      v_target_available := true;
+    end if;
+  end loop;
+
+  if not v_source_found then
     raise exception 'Universe not found or not accessible';
   end if;
 
@@ -49,9 +66,7 @@ begin
     if p_target_id is null or p_target_id = p_universe_id then
       raise exception 'Choose a different destination universe';
     end if;
-    perform 1 from public.universes
-      where id = p_target_id and archived_at is null for update;
-    if not found then
+    if not v_target_available then
       raise exception 'Destination universe not found or not accessible';
     end if;
   elsif p_target_id is not null then
